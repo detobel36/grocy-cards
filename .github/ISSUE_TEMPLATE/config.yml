@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Home Assistant community forum
+    url: https://community.home-assistant.io/
+    about: Ask for help with Home Assistant, Grocy or dashboard configuration.
+  - name: Grocy integration
+    url: https://github.com/custom-components/grocy/issues
+    about: Report issues with the Grocy integration itself (entities, services, data).

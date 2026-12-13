@@ -1,69 +1,177 @@
+<div align="center">
+  <img src="docs/assets/banner.svg" alt="Grocy Cards — stock, shopping list and week planner cards for Home Assistant" width="100%" />
+</div>
+
 # Grocy Cards
 
-A HACS dashboard plugin that provides Lovelace cards for the
-[Grocy integration](https://github.com/custom-components/grocy) in Home Assistant.
-A single bundle (`dist/grocy-card.js`) distributes all cards:
+**Bring your Grocy data to life on your Home Assistant dashboard.**
 
-- **Stock card** (`custom:grocy-stock-card`): manage stock, shopping lists and
-  products.
-- **Shopping list card** (`custom:grocy-shopping-list-card`): manage unchecked
-  shopping-list items, grouped by store and category.
-- **Week planner card** (`custom:grocy-week-planner`): display and edit the Grocy
-  meal plan for the coming days.
+Grocy Cards is a single dashboard plugin that adds three polished,
+native-looking Lovelace cards for the [Grocy integration](https://github.com/custom-components/grocy):
+inventory, shopping lists and meal planning. It is packaged the same way as the
+plugins used by **HACS** and the **Home Assistant Marketplace**. No YAML
+templating, no helper cards, no external frontend dependencies — just install
+the bundle and add the cards you need.
 
-## Features
+[![CI](https://github.com/Detobel36/grocy-cards/actions/workflows/ci.yml/badge.svg)](https://github.com/Detobel36/grocy-cards/actions/workflows/ci.yml)
+[![HACS validation](https://github.com/Detobel36/grocy-cards/actions/workflows/validate.yml/badge.svg)](https://github.com/Detobel36/grocy-cards/actions/workflows/validate.yml)
+[![Release](https://img.shields.io/github/v/release/Detobel36/grocy-cards?display_name=tag)](https://github.com/Detobel36/grocy-cards/releases)
+[![License](https://img.shields.io/github/license/Detobel36/grocy-cards)](LICENSE)
+
+[![Open your Home Assistant instance and open this repository inside HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Detobel36&repository=grocy-cards&category=plugin)
+
+---
+
+## Why Grocy Cards?
+
+Grocy is excellent at tracking what is in your kitchen. Getting that data onto
+a wall tablet or a phone usually means gluing together several custom cards,
+templates and automations. Grocy Cards removes that work:
+
+- **Three cards, one resource** — stock, shopping list and week planner share a
+  single `grocy-card.js` bundle.
+- **Real actions, not just display** — add or consume stock, move products
+  between locations, check shopping items, plan meals and open recipes in Grocy.
+- **Native Home Assistant design** — uses your theme, typography and button
+  styles, with light and dark mode support out of the box.
+- **Visual editors** — every option is available in the dashboard card editor,
+  with icons, selects and toggles. YAML remains fully supported.
+- **Six languages** — French, English, Spanish, German, Italian and Dutch,
+  following the Home Assistant language automatically.
+- **Safe and predictable** — waits for Home Assistant to confirm Grocy changes
+  before closing dialogs or refreshing lists.
+
+## The cards
+
+| Card | Type | What it does |
+| :--- | :--- | :--- |
+| **Stock** | `custom:grocy-stock-card` | Browse inventory, filter and group by location, shop or product group, adjust quantities, consume products, transfer stock and add items to a shopping list. |
+| **Shopping list** | `custom:grocy-shopping-list-card` | Manage unchecked shopping items grouped by shop, category or list; check, edit, remove, restore recent items and move purchased products straight into stock. |
+| **Week planner** | `custom:grocy-week-planner` | Display the coming days of your Grocy meal plan, search recipes and products, edit notes and meals, and follow recipe links back to Grocy. |
 
 ### Stock card
-- **Shopping List**: Manage items to buy, group by shop and category.
-- **Stock List**: Track inventory levels and add items to the shopping list.
-- **Shopping list picker**: Choose a Grocy shopping list from the stock card;
-  the dialog stays open until Home Assistant confirms the product was added.
-- **Product List**: Define products with default properties.
-- **Product creation**: Open a reusable form to create a Grocy product.
+
+- One-tap **increase**, **decrease**, **consume one** and **consume all**
+  actions, each independently hideable and styleable.
+- **Transfer** a quantity between storage locations from a dedicated dialog.
+- Add a product to the **shopping list of your choice**; the picker stays open
+  until Grocy confirms the change.
+- Create a product from the dashboard with a complete Grocy product form
+  (locations, units, due dates, freezing, tare weight, labels and more).
+- Product pictures, optional click and long-press actions, and configurable
+  grouping.
+
+### Shopping list card
+
+- Shows only **unchecked** items, with optional completed items.
+- Group and filter by **shop, storage location, product group or shopping list**.
+- **Check**, **edit** and **remove** items; **check and add to stock** in one
+  gesture.
+- **Recent history** of checked or removed products, with restore support.
+- Product pictures and a built-in product picker.
 
 ### Week planner card
-- **Upcoming meals**: Displays the configured number of days starting today.
-- **Integrated editing**: Search recipes and products, edit meal notes, and
-  update the meal plan through the Grocy integration.
-- **Responsive updates**: Show the selected meal immediately, with a loading
-  indicator while Grocy saves and Home Assistant refreshes the meal plan.
-- **Recipe images**: Supports recipe thumbnails (`picture_url`).
-- **Home Assistant styling**: Uses native themes (light/dark) and CSS variables.
-- **Today highlight**: Visually distinguishes the current day.
-- **Recipe link**: Opens the recipe directly in Grocy.
-- **Automatic translations**: French, English, Spanish, German, Italian and
-  Dutch, based on the Home Assistant language. This covers all three cards,
-  configuration editors and their dialogs.
+
+- Displays the configured number of days starting today, with the current day
+  highlighted.
+- Plan, edit, delete and consume meals directly from the card.
+- Search **recipes and products**, edit meal notes and portions.
+- Recipe thumbnails (`picture_url`), meal sections and a direct **Open in Grocy**
+  link.
+- Responsive updates with a loading indicator while Home Assistant refreshes
+  the meal plan.
+
+## Requirements
+
+- A working **Home Assistant** installation.
+- The [Grocy integration](https://github.com/custom-components/grocy) installed
+  and configured.
+- The Grocy entities used by the cards, enabled in Home Assistant. Some are
+  disabled by default:
+
+  | Card | Entities |
+  | :--- | :--- |
+  | Stock | `sensor.grocy_stock`, `sensor.grocy_products`, `sensor.grocy_shopping_locations`, `sensor.grocy_product_groups`, `sensor.grocy_shopping_lists`, `sensor.grocy_shopping_list` |
+  | Shopping list | `sensor.grocy_shopping_list`, `sensor.grocy_products`, `sensor.grocy_stock`, `sensor.grocy_shopping_locations`, `sensor.grocy_product_groups`, `sensor.grocy_shopping_lists` |
+  | Week planner | `sensor.grocy_meal_plan`, `sensor.grocy_recipes`, and optionally `sensor.grocy_meal_plan_sections` and `sensor.grocy_products` |
+
+  To enable hidden entities, open **Settings → Devices & services → Entities**,
+  search for `Grocy` and enable the ones you need.
 
 ## Installation
 
-### HACS (custom repository)
+### HACS (recommended)
 
-1. Add this repository to HACS as a custom repository of type **Dashboard**.
-2. Install **Grocy cards** from HACS.
-3. Add the generated resource to your dashboard:
-   - URL: `/hacsfiles/grocy-cards/grocy-card.js`
-   - Type: **JavaScript module**
+[![Open your Home Assistant instance and open this repository inside HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Detobel36&repository=grocy-cards&category=plugin)
+
+Grocy Cards uses the HACS dashboard format, which is also what the Home
+Assistant Marketplace consumes. While the repository is not yet part of the
+default HACS list, install it as a custom repository:
+
+1. Make sure [HACS](https://hacs.xyz/) is installed.
+2. Open HACS, select **Dashboard** (or **Frontend**) and add this repository as
+   a **custom repository**:
+   `https://github.com/Detobel36/grocy-cards`
+   with the category **Dashboard**.
+3. Search for **Grocy Cards** and install it.
+4. HACS normally registers the dashboard resource automatically. If the cards
+   are not available, open **Settings → Dashboards → Resources** and add:
+
+   | URL | Type |
+   | :--- | :--- |
+   | `/hacsfiles/grocy-cards/grocy-card.js` | JavaScript module |
+
+5. Reload your dashboards (hard refresh the browser if needed).
+
+> Updates are published as GitHub releases. HACS shows the release version and
+> can update the bundle for you.
 
 ### Manual installation
 
-1. Build the bundle (or download `dist/grocy-card.js` from a release).
+1. Download `grocy-card.js` from the
+   [latest release](https://github.com/Detobel36/grocy-cards/releases/latest).
 2. Copy it to your Home Assistant `www` folder, for example:
    `/config/www/grocy-cards/grocy-card.js`
 3. Add the resource in **Settings → Dashboards → Resources**:
    - URL: `/local/grocy-cards/grocy-card.js`
    - Type: **JavaScript module**
+4. Hard refresh your browser.
 
-All three card elements are registered by the same bundle, so a single resource
-entry is enough.
+A single resource entry registers all three cards.
 
-## Configuration
+## Quick start
 
-### Stock card
+The stock and shopping list cards use the standard Grocy entity IDs by default,
+so a minimal configuration is enough:
 
 ```yaml
 type: custom:grocy-stock-card
-title: Grocy stock
+title: Stock
+```
+
+```yaml
+type: custom:grocy-shopping-list-card
+title: Shopping list
+```
+
+The week planner needs the meal plan and recipe entities:
+
+```yaml
+type: custom:grocy-week-planner
+title: Week meals
+entity: sensor.grocy_meal_plan
+recipe_entity: sensor.grocy_recipes
+nbr_days: 7
+```
+
+Prefer the visual editor? Add a card in the dashboard, search for **Grocy**, and
+configure it with the form — all options are exposed there.
+
+If your Grocy entity IDs differ (for example because your Home Assistant language
+changes the entity names), set them explicitly:
+
+```yaml
+type: custom:grocy-stock-card
 entities:
   stockEntity: sensor.grocy_stock
   productEntity: sensor.grocy_products
@@ -72,241 +180,97 @@ entities:
   productGroupEntity: sensor.grocy_product_groups
   shoppingListsEntity: sensor.grocy_shopping_lists
   shoppingListEntity: sensor.grocy_shopping_list
-display_options:
-  displayPicture: true
-organization:
-  filterBy: ''
-  groupBy: noGroup
-  displayGroupNames: true
-actions:
-  displayAddBtn: true
-  displayDecreaseBtn: true
-  displayConsumeOneBtn: true
-  displayConsumeAllBtn: true
-  displayAddToCart: true
-  displayTransferBtn: true
-  displayAddProduct: true
-  positionAddProductBtn: header # header, filters, listTop, or bottom
-style:
-  addBtnAparance: accent
-  addBtnVariant: brand
-  decreaseBtnAparance: accent
-  decreaseBtnVariant: brand
-  consumeOneBtnAparance: plain
-  consumeOneBtnVariant: success
-  consumeAllBtnAparance: plain
-  consumeAllBtnVariant: warning
-  shopBtnAparance: plain
-  shopBtnVariant: brand
-  transferBtnAparance: plain
-  transferBtnVariant: brand
-  addProductBtnAparance: plain
-  addProductBtnVariant: brand
 ```
 
-The stock card has separate controls for increasing/decreasing the counted
-quantity, consuming one unit, consuming all available stock, adding a
-product to a shopping list, and transferring a quantity to another storage
-location. Each control can be independently hidden and styled.
-The transfer button opens a dialog to choose the destination location and the
-quantity to move; Grocy does not support transfers for products with tare
-weight handling enabled.
-The add-product button can be hidden or placed next to the title (`header`),
-below the filters (`filters`), or at the top (`listTop`) or bottom (`bottom`)
-of the list. The legacy stock position `top` still means `header`.
-For existing configurations, `displayConsumeBtn` still controls the `−` button
-and `displayDeleteBtn` controls “consume all”; the old `consumeBtn*` and
-`deleteBtn*` style keys are also accepted.
+## Configuration
 
-### Shopping list card
+Full reference, defaults and examples for every option:
 
-```yaml
-type: custom:grocy-shopping-list-card
-title: Liste de course
-entities:
-  entity: sensor.grocy_shopping_list
-  productEntity: sensor.grocy_products
-  locationEntity: sensor.grocy_stock
-  shoppingLocationEntity: sensor.grocy_shopping_locations
-  productGroupEntity: sensor.grocy_product_groups
-  shoppingListsEntity: sensor.grocy_shopping_lists
-organization:
-  filterBy: shop
-  groupBy: productGroup
-  displayGroupNames: true
-display_options:
-  displayPictures: false
-actions:
-  showCheckButton: true
-  showEditButton: true
-  showDeleteButton: true
-  showAddProductButton: true
-  positionAddProductBtn: filters # header, filters, top, or bottom
-  showHistoryButton: true
-style:
-  checkBtnAparance: plain
-  checkBtnVariant: success
-  editBtnAparance: plain
-  editBtnVariant: brand
-  deleteBtnAparance: plain
-  deleteBtnVariant: danger
-  addProductBtnAparance: accent
-  addProductBtnVariant: brand
-  historyBtnAparance: plain
-  historyBtnVariant: brand
-```
+- [Stock card, shopping list card and week planner](docs/configuration.md)
+- [Reusable product creation dialog](docs/configuration.md#reusable-product-creation-dialog)
+- [Expected entity attributes](docs/configuration.md#expected-entities)
 
-The add-product button can be hidden with `showAddProductButton: false` or
-positioned next to the title (`header`), below the filters (`filters`, the
-default), or at the top or bottom of the list.
+Highlights:
 
-The card displays only unchecked items. It can add products from the configured
-catalogue entity, check, edit or remove list items, and restore recently checked
-or removed products from the **Tous** history button. Removed-item history is
-kept in the browser's local storage. Store tabs use each product's Grocy
-shopping location; category headings use product groups.
+- **Stock:** actions, button positions, filters, grouping, pictures, click and
+  long-press behaviour, button appearance and variant.
+- **Shopping list:** filters and grouping by shop, location, group or list,
+  completed items, history, check/edit/delete/add-to-stock actions.
+- **Week planner:** number of days, portions, sections, recipes, products,
+  notes, date navigation, button layouts and styles.
 
-### Week planner card
+## Troubleshooting
 
-```yaml
-type: custom:grocy-week-planner
-title: Week meals
-entities:
-  entity: sensor.grocy_meal_plan
-  section_entity: sensor.grocy_meal_plan_sections
-  recipe_entity: sensor.grocy_recipes
-  product_entity: sensor.grocy_products
-planning:
-  nbr_days: 7
-display_options:
-  show_portions: true
-  show_sections: true
-  show_recipes: true
-  show_products: true
-  show_notes: true
-actions:
-  show_edit_button: true
-  show_note_button: true
-  show_recipe_button: true
-  edit_button_display: icon_text
-  note_button_display: icon
-  recipe_button_display: icon_text
-style:
-  updateBtnAparance: accent
-  updateBtnVariant: brand
-  recipeBtnAparance: plain
-  recipeBtnVariant: brand
-```
+**`Custom element doesn't exist: grocy-stock-card`**
+The resource is missing or the URL is wrong. Check **Settings → Dashboards →
+Resources**, then hard refresh the browser (Ctrl/Cmd + Shift + R).
 
-### Reusable product creation dialog
+**A card is empty or shows "entity not found"**
+The entity is probably disabled or has a different ID. Open **Settings →
+Devices & services → Entities**, enable the Grocy entities you need, and update
+the card configuration if the IDs differ.
 
-The stock card exposes the product-creation dialog next to its existing
-“Add product” action. Other cards can open the same dialog by importing
-`openCreateProductDialog` from `src/dialogs/dialog-create-product`:
+**Shopping lists are empty**
+The Grocy *Shopping lists* entity (`sensor.grocy_shopping_lists`) is disabled by
+default. Enable it and reload the card.
 
-```ts
-await openCreateProductDialog(this, this.hass, {
-  productGroups,
-  locations,
-  defaultLocationId: selectedLocationId,
-  productEntity: 'sensor.grocy_products',
-  // Optional Grocy product fields, such as default quantity-unit IDs.
-  productDefaults: { qu_id_purchase: 1, qu_id_stock: 1 },
-  onCreated: () => refreshCardData(),
-});
-```
+**Text is not in my language**
+The cards follow the Home Assistant user profile language. Supported languages:
+French, English, Spanish, German, Italian and Dutch. Other languages fall back
+to English.
 
-The dialog creates the product through `grocy.add_generic` and refreshes the
-optional `productEntity`. In addition to `productGroups` and `locations`, pass
-`products`, `quantityUnits` and `shoppingLocations` to populate the parent,
-unit and store selectors. `productDefaults` and `onCreated` are optional.
-
-The form follows Grocy's product form for the product properties available via
-the generic API: parent product, active state, default storage/consumption
-locations, default store, minimum stock, product group, stock/purchase/consume/
-price units, due-date and freezing defaults, tare weight, recipe fulfillment,
-quick consume/open, labels, and stock display options. The Grocy integration
-exposes the lookup lists as additional attributes on `sensor.grocy_products`.
-Product pictures, barcodes, and product-specific unit conversions have their
-own Grocy workflows and are not part of product creation.
-
-#### Week planner options
-
-| Parameter | Type | Required | Default | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| `type` | string | **Yes** | `custom:grocy-week-planner` | Card identifier. |
-| `entity` | string | **Yes** | - | Sensor containing the meal plan (for example `sensor.grocy_meal_plan`). |
-| `recipe_entity` | string | **Yes** | - | Sensor containing the recipe list (for example `sensor.grocy_recipes`). |
-| `product_entity` | string | No | `sensor.grocy_products` | Sensor whose `products_catalog` or `products` attribute contains the selectable products. The default lists all Grocy products; choose `sensor.grocy_stock` (or a template sensor) to restrict the list. |
-| `title` | string | No | `Week Meals` | Title displayed at the top of the card. |
-| `update_service` | string | No | `grocy.update_generic` | Service called when validating a meal change. |
-| `nbr_days` | number | No | `7` | Number of days to display, starting today. |
-| `show_portions` | boolean | No | `true` | Display recipe servings. |
-| `show_sections` | boolean | No | `true` | Display meal sections (for example lunch/dinner). |
-| `display_options` | object | No | All enabled | Controls which meal-plan entries are shown. Contains `show_recipes`, `show_products`, and `show_notes`; at least one must remain enabled. |
-| `style` | object | No | - | Button appearance and variant settings. |
-
-#### Expected entities
-
-The meal plan entity must expose a `meals` attribute:
-
-```json
-{
-  "meals": [
-    {
-      "id": 101,
-      "day": "2026-07-13",
-      "recipe_id": 15,
-      "recipe_servings": 2,
-      "recipe": {
-        "id": 15,
-        "name": "Four cheese pizza",
-        "url": "https://grocy.example.com/recipes?recipe=15"
-      },
-      "type": "recipe",
-      "section": { "name": "Lunch" },
-      "note": "Well done",
-      "picture_url": "https://grocy.example.com/api/files/recipepictures/pizza.jpg"
-    },
-    {
-      "id": 102,
-      "day": "2026-07-14",
-      "type": "product",
-      "product_id": 25,
-      "product_amount": 2,
-      "product": { "id": 25, "name": "Dark chocolate" },
-      "section": { "name": "Dessert" },
-      "picture_url": "https://grocy.example.com/api/files/productpictures/chocolate.jpg"
-    },
-    {
-      "id": 103,
-      "day": "2026-07-15",
-      "type": "note",
-      "note": "Prepare the salad"
-    }
-  ]
-}
-```
-
-The recipe entity must expose a `recipes` attribute:
-
-```json
-{
-  "recipes": [
-    { "id": 15, "name": "Pizza" },
-    { "id": 16, "name": "Fish sticks" }
-  ]
-}
-```
+**Actions fail with a Grocy error**
+Check the Home Assistant logs and make sure the Grocy integration can reach your
+Grocy instance. The cards call the same Grocy services as the integration.
 
 ## Development
 
 ```bash
 yarn install
-yarn build   # writes dist/grocy-card.js
-yarn watch   # rebuild on change
+yarn typecheck   # TypeScript, no emit
+yarn test        # Vitest unit tests
+yarn build       # writes dist/grocy-card.js
+yarn verify      # checks the bundle against hacs.json
+yarn watch       # rebuild on change
 ```
 
-The project uses esbuild; there is no Vite build step. To preview the week
-planner outside Home Assistant, build the bundle and open `test/index.html`
-through a static file server (for example `npx serve .`).
+The project uses esbuild and TypeScript. `dist/` is **not** committed: the
+release workflow builds the bundle and publishes it as a release asset.
+
+To preview the week planner outside Home Assistant, build the bundle and open
+`test/index.html` through a static file server, for example:
+
+```bash
+npx serve .
+```
+
+## Release process
+
+Releases are fully automated by
+[`.github/workflows/release.yml`](.github/workflows/release.yml):
+
+1. Update the version in `package.json`.
+2. Commit and push a matching tag: `git tag v1.0.0 && git push origin v1.0.0`.
+3. The workflow typechecks, runs the tests, builds the bundle, verifies it
+   against `hacs.json`, publishes `grocy-card.js` and its SHA-256 checksum, then
+   runs the official **HACS validation** action against the new release.
+
+Pull requests and pushes to `main` also run typechecking, tests and a bundle
+check in [`.github/workflows/ci.yml`](.github/workflows/ci.yml). The
+[`validate.yml`](.github/workflows/validate.yml) workflow re-runs HACS
+validation weekly and on demand.
+
+## Contributing
+
+Issues and pull requests are welcome. Please include:
+
+- the card and its YAML configuration,
+- your Home Assistant and Grocy integration versions,
+- relevant Home Assistant logs.
+
+For code changes, run `yarn typecheck && yarn test && yarn build && yarn verify`
+before opening a pull request.
+
+## License
+
+[MIT](LICENSE)
