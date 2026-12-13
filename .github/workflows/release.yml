@@ -3,7 +3,7 @@ name: Release
 on:
   push:
     tags:
-      - "v[0-9]*.[0-9]*.[0-9]*"
+      - "v*"
   workflow_dispatch:
     inputs:
       tag:
@@ -37,17 +37,10 @@ jobs:
       - name: Install dependencies
         run: yarn install --frozen-lockfile
 
-      - name: Check tag matches package.json version
+      - name: Derive version from tag
         env:
           TAG: ${{ inputs.tag || github.ref_name }}
-        run: |
-          VERSION="$(node -p "require('./package.json').version")"
-          if [ "$TAG" != "v$VERSION" ]; then
-            echo "::error::Tag $TAG does not match package.json version v$VERSION."
-            echo "Bump the version in package.json (and yarn.lock if needed) before tagging."
-            exit 1
-          fi
-          echo "Releasing $TAG."
+        run: node scripts/set-version.mjs "$TAG"
 
       - name: Typecheck
         run: yarn typecheck

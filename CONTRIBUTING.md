@@ -67,21 +67,31 @@ The unit tests verify that every language exposes the same keys as English.
 
 ## Releases
 
-Releases are created from Git tags and must match the `package.json` version:
+Releases are created from Git tags. **The tag is the version**: you do not need
+to edit `package.json` before tagging. The release workflow derives it from the
+tag with `scripts/set-version.mjs`.
 
 ```bash
-# 1. Update "version" in package.json
-# 2. Commit the change
-git commit -am "chore: release v1.0.0"
+# 1. Commit and push your changes
+git commit -am "feat: ..."
+git push origin main
+
+# 2. Create and push a semantic version tag
 git tag v1.0.0
-git push origin main --tags
+git push origin v1.0.0
 ```
 
 The `Release` workflow then:
 
-1. typechecks, tests and builds the bundle;
-2. verifies `hacs.json#filename` against the build output;
-3. publishes `grocy-card.js` and `grocy-card.js.sha256` on the GitHub release;
-4. runs the official HACS validation against the published release.
+1. sets the `package.json` version from the tag;
+2. typechecks, tests and builds the bundle;
+3. verifies `hacs.json#filename` against the build output;
+4. publishes `grocy-card.js` and `grocy-card.js.sha256` on the GitHub release;
+5. runs the official HACS validation against the published release.
 
-Do not push a tag without updating the version, the workflow rejects mismatches.
+Tags must follow `vX.Y.Z` (for example `v1.0.0`); invalid tags fail early with a
+clear error. To sync your local `package.json` with a tag, run:
+
+```bash
+node scripts/set-version.mjs v1.0.0
+```
