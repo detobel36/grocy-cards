@@ -35,7 +35,7 @@
     "node": ">=20"
   },
   "dependencies": {
-    "custom-card-helpers": "1.9.0",
+    "custom-card-helpers": "2.2.1",
     "lit": "3.3.2"
   },
   "devDependencies": {
