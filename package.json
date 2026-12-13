@@ -30,7 +30,7 @@
     "meal-plan"
   ],
   "author": "Detobel36",
-  "license": "MIT",
+  "license": "GPL-3.0-or-later",
   "engines": {
     "node": ">=20"
   },
