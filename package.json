@@ -1,0 +1,21 @@
+{
+  "name": "grocy-cards",
+  "version": "1.0.0",
+  "description": "Lovelace cards for the Grocy Home Assistant integration (stock, shopping list and week planner)",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.ts --bundle --outfile=dist/grocy-card.js --format=esm --minify",
+    "watch": "esbuild src/main.ts --bundle --outfile=dist/grocy-card.js --format=esm --watch"
+  },
+  "keywords": [],
+  "author": "Detobel36",
+  "license": "MIT",
+  "dependencies": {
+    "lit": "3.3.2",
+    "custom-card-helpers": "1.9.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.3",
+    "typescript": "5.9.3"
+  }
+}

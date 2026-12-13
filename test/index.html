@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Grocy Week Planner Test</title>
+    <style>
+      :root {
+        --primary-text-color: #e1e1e1;
+        --secondary-text-color: #9b9b9b;
+        --card-background-color: #1c1c1c;
+        --primary-color: #03a9f4;
+        --divider-color: rgba(255, 255, 255, 0.12);
+        --secondary-background-color: #242424;
+        --primary-background-color: rgba(3, 169, 244, 0.15);
+      }
+
+      body {
+        background-color: #111111;
+        color: var(--primary-text-color);
+        font-family: Roboto, sans-serif;
+        padding: 40px;
+        margin: 0;
+      }
+
+      #container {
+        max-width: 500px;
+        margin: 0 auto;
+      }
+    </style>
+    <script type="module" src="../dist/grocy-card.js"></script>
+  </head>
+  <body>
+    <div id="container">
+      <grocy-week-planner id="planner"></grocy-week-planner>
+    </div>
+
+    <script type="module">
+      // Minimal Home Assistant mock used to preview the card without a running instance.
+      const mockHass = {
+        language: 'fr',
+        states: {
+          'sensor.grocy_meal_plan': {
+            entity_id: 'sensor.grocy_meal_plan',
+            state: '1',
+            attributes: {
+              meals: [
+                {
+                  id: 1,
+                  day: new Date().toISOString().split('T')[0],
+                  type: 'recipe',
+                  recipe_id: 15,
+                  recipe_servings: 2,
+                  recipe: {
+                    id: 15,
+                    name: 'Pizza Carbonara Spéciale',
+                    description: 'Délicieuse pizza maison',
+                    base_servings: 4,
+                    desired_servings: 2,
+                    picture_file_name: 'pizza.jpg',
+                    url: 'http://grocy.local/recipes?recipe=15',
+                  },
+                  section: {
+                    name: 'Midi',
+                  },
+                  type: 'recipe',
+                  note: 'Sans champignons',
+                  picture_url:
+                    'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=200',
+                },
+                {
+                  id: 2,
+                  day: new Date().toISOString().split('T')[0],
+                  type: 'product',
+                  product_id: 25,
+                  product_amount: 2,
+                  product: { id: 25, name: 'Chocolat noir' },
+                  picture_url: null,
+                  section: { name: 'Dessert' },
+                },
+                {
+                  id: 3,
+                  day: new Date().toISOString().split('T')[0],
+                  type: 'note',
+                  note: 'Préparer aussi une salade',
+                  section: { name: 'À prévoir' },
+                },
+              ],
+              count: 1,
+            },
+          },
+          'sensor.grocy_recipes': {
+            entity_id: 'sensor.grocy_recipes',
+            state: '2',
+            attributes: {
+              recipes: [
+                { id: 15, name: 'Pizza Carbonara Spéciale' },
+                { id: 16, name: 'Fish and Chips' },
+                { id: 17, name: 'Burger Maison' },
+              ],
+            },
+          },
+          'sensor.grocy_stock': {
+            entity_id: 'sensor.grocy_stock',
+            state: '1',
+            attributes: {
+              products_catalog: [
+                { id: 25, name: 'Chocolat noir', picture_url: null, active: 1 },
+                { id: 26, name: 'Lait', picture_url: null, active: 1 },
+              ],
+            },
+          },
+        },
+        services: {
+          grocy: {
+            update_generic: {},
+          },
+        },
+        callService: async (domain, service, data) => {
+          console.log(`Called service: ${domain}.${service}`, data);
+          return { success: true };
+        },
+      };
+
+      const planner = document.getElementById('planner');
+      planner.setConfig({
+        entity: 'sensor.grocy_meal_plan',
+        recipe_entity: 'sensor.grocy_recipes',
+        title: 'Mon Planning de Repas',
+        update_service: 'grocy.update_generic',
+        nbr_days: 7,
+        show_portions: true,
+        show_sections: true,
+      });
+      planner.hass = mockHass;
+    </script>
+  </body>
+</html>
