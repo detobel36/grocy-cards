@@ -1,5 +1,6 @@
 {
-  "name": "Grocy cards",
-  "render_readme": true,
-  "filename": "grocy-card"
+  "name": "Grocy Cards",
+  "filename": "grocy-card.js",
+  "hide_default_branch": true,
+  "render_readme": true
 }

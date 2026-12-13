@@ -1,0 +1,50 @@
+name: Validate
+
+# HACS validates release assets, not the `dist/` folder. For pull requests it
+# would validate the head fork, where the release does not exist, so this
+# workflow runs on `main`, on a schedule and on demand instead. Pull requests
+# are covered by the CI workflow (typecheck, tests, build and bundle check).
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  hacs:
+    name: HACS repository validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check for a published release asset
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ASSETS="$(gh release view \
+            --repo "$GITHUB_REPOSITORY" \
+            --json assets \
+            --jq '.assets[].name' 2>/dev/null || true)"
+
+          if printf '%s\n' "$ASSETS" | grep -qx 'grocy-card.js'; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "No published grocy-card.js release asset found yet."
+            echo "Skipping HACS validation: it validates the latest published release."
+            echo "The Release workflow runs this check automatically after publishing."
+          fi
+
+      - name: HACS validation
+        if: steps.release.outputs.ready == 'true'
+        uses: hacs/action@main
+        with:
+          category: plugin
