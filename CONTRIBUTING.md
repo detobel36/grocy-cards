@@ -5,7 +5,7 @@ the checks that run in CI.
 
 ## Development setup
 
-Requirements: Node.js 20 or newer (see `.nvmrc`) and Yarn 1.
+Requirements: Node.js 24 or newer (see `.nvmrc`) and Yarn 1.
 
 ```bash
 yarn install

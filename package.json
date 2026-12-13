@@ -1,6 +1,6 @@
 {
   "name": "grocy-cards",
-  "version": "1.0.0",
+  "version": "0.0.0",
   "description": "Lovelace cards for the Grocy Home Assistant integration (stock, shopping list and week planner)",
   "type": "module",
   "repository": {
@@ -32,7 +32,7 @@
   "author": "Detobel36",
   "license": "GPL-3.0-or-later",
   "engines": {
-    "node": ">=20"
+    "node": ">=24"
   },
   "dependencies": {
     "custom-card-helpers": "2.2.1",
