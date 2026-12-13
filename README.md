@@ -247,13 +247,30 @@ npx serve .
 ## Release process
 
 Releases are fully automated by
-[`.github/workflows/release.yml`](.github/workflows/release.yml):
+[`.github/workflows/release.yml`](.github/workflows/release.yml). **The Git tag
+is the source of truth**: there is no need to edit `package.json` before a
+release.
 
-1. Update the version in `package.json`.
-2. Commit and push a matching tag: `git tag v1.0.0 && git push origin v1.0.0`.
-3. The workflow typechecks, runs the tests, builds the bundle, verifies it
-   against `hacs.json`, publishes `grocy-card.js` and its SHA-256 checksum, then
-   runs the official **HACS validation** action against the new release.
+1. Commit and push your changes to `main`.
+2. Create and push a semantic version tag:
+
+   ```bash
+   git tag v0.0.1
+   git push origin v0.0.1
+   ```
+
+3. The workflow derives the `package.json` version from the tag
+   (`scripts/set-version.mjs`), typechecks, runs the tests, builds the bundle,
+   verifies it against `hacs.json`, publishes `grocy-card.js` and its SHA-256
+   checksum, then runs the official **HACS validation** action against the new
+   release.
+
+To keep your local working copy in sync with a release, you can run the same
+helper manually:
+
+```bash
+node scripts/set-version.mjs v0.0.1
+```
 
 Pull requests and pushes to `main` also run typechecking, tests and a bundle
 check in [`.github/workflows/ci.yml`](.github/workflows/ci.yml). The
