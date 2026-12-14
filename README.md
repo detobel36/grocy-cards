@@ -22,22 +22,32 @@ the bundle and add the cards you need.
 
 ---
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/card_stock.webp" alt="Grocy stock card" width="31%" />
+  <img src="docs/screenshots/card_shopping-list.webp" alt="Grocy shopping list card" width="31%" />
+  <img src="docs/screenshots/card_meal.webp" alt="Grocy week planner card" width="31%" />
+</p>
+
+<p align="center"><em>Stock, shopping list and week planner cards, rendered with the Home Assistant theme.</em></p>
+
 ## Why Grocy Cards?
 
 Grocy is excellent at tracking what is in your kitchen. Getting that data onto
 a wall tablet or a phone usually means gluing together several custom cards,
 templates and automations. Grocy Cards removes that work:
 
-- **Three cards, one resource** — stock, shopping list and week planner share a
-  single `grocy-card.js` bundle.
+- **Multiple cards, one resource** — stock, shopping list and week planner share
+  a single `grocy-card.js` bundle.
 - **Real actions, not just display** — add or consume stock, move products
   between locations, check shopping items, plan meals and open recipes in Grocy.
 - **Native Home Assistant design** — uses your theme, typography and button
   styles, with light and dark mode support out of the box.
 - **Visual editors** — every option is available in the dashboard card editor,
   with icons, selects and toggles. YAML remains fully supported.
-- **Six languages** — French, English, Spanish, German, Italian and Dutch,
-  following the Home Assistant language automatically.
+- **Multiple languages** — including French, English, Spanish, German, Italian
+  and Dutch, following the Home Assistant language automatically.
 - **Safe and predictable** — waits for Home Assistant to confirm Grocy changes
   before closing dialogs or refreshing lists.
 
