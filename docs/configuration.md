@@ -10,6 +10,8 @@ card configuration use the defaults shown below.
 
 ## Stock card
 
+<img src="screenshots/config_stock.webp" alt="Stock card configuration editor with the live card preview" width="720" />
+
 ```yaml
 type: custom:grocy-stock-card
 title: Grocy stock
@@ -86,6 +88,8 @@ and `displayDeleteBtn` controls "consume all". The old `consumeBtn*` and
 | `displayGroupNames` | `true` | Display group headings. |
 
 ## Shopping list card
+
+<img src="screenshots/config_shopping-list.webp" alt="Shopping list card configuration editor with the live card preview" width="720" />
 
 ```yaml
 type: custom:grocy-shopping-list-card
@@ -165,6 +169,8 @@ item history is kept in the browser's local storage. Store tabs use each
 product's Grocy shopping location; category headings use product groups.
 
 ## Week planner card
+
+<img src="screenshots/config_meal.webp" alt="Week planner card configuration editor with the live card preview" width="720" />
 
 ```yaml
 type: custom:grocy-week-planner
