@@ -205,6 +205,10 @@ export class GrocyMealDay extends LitElement {
       display: none;
     }
 
+    ha-button.icon-only ha-icon[slot='start'] {
+      margin: 0 !important;
+    }
+
     ha-button.icon-only::part(start) {
       margin-inline: 0;
     }

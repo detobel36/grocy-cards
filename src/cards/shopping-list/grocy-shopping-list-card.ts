@@ -19,20 +19,6 @@ import {
 } from './grocy-shopping-list-config';
 import { GrocyShoppingListCardStyles } from './grocy-shopping-list-card.style';
 
-declare global {
-  interface Window {
-    customCards: Array<object>;
-  }
-}
-
-window.customCards = window.customCards || [];
-window.customCards.push({
-  description: 'Manage the Grocy shopping list',
-  name: 'Shopping list',
-  preview: true,
-  type: 'grocy-shopping-list-card',
-});
-
 type ShoppingListItem = {
   id: number;
   product_id?: number | null;
