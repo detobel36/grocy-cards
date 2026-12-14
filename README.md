@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/assets/banner.svg" alt="Grocy Cards — stock, shopping list and week planner cards for Home Assistant" width="100%" />
+  <img src="docs/assets/banner.webp" alt="Grocy Cards — stock, shopping list and week planner cards for Home Assistant" width="100%" />
 </div>
 
 # Grocy Cards
