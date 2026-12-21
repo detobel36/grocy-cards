@@ -22,6 +22,7 @@ export type GrocyStockCardConfig = {
   actions?: {
     clickAction?: StockItemAction;
     longPressAction?: StockItemAction;
+    buttonsOnSecondLine?: boolean;
     displayAddBtn?: boolean;
     displayDecreaseBtn?: boolean;
     displayConsumeOneBtn?: boolean;
@@ -50,6 +51,7 @@ export type GrocyStockCardConfig = {
   displayAddToCart?: boolean;
   displayTransferBtn?: boolean;
   displayAddProduct?: boolean;
+  buttonsOnSecondLine?: boolean;
   positionAddProductBtn?: StockAddProductPosition | 'top';
   /** @deprecated Use displayDecreaseBtn instead. */
   displayConsumeBtn?: boolean;
@@ -257,6 +259,7 @@ export const getStockConfigFormSchema = (
             },
           },
         },
+        { name: 'buttonsOnSecondLine', default: false, selector: { boolean: {} } },
         { name: 'displayAddBtn', default: true, selector: { boolean: {} } },
         { name: 'displayDecreaseBtn', default: true, selector: { boolean: {} } },
         { name: 'displayConsumeOneBtn', default: true, selector: { boolean: {} } },
@@ -310,6 +313,7 @@ export const getStockConfigFormSchema = (
       style: t.configStyleCategoryLabel,
       clickAction: t.clickActionLabel,
       longPressAction: t.longPressActionLabel,
+      buttonsOnSecondLine: t.buttonsOnSecondLineLabel,
       addBtnAparance: `${t.showAddButtonLabel.replace(/^.*?\s/, '')} — ${t.buttonAppearanceLabel}`,
       addBtnVariant: `${t.showAddButtonLabel.replace(/^.*?\s/, '')} — ${t.buttonVariantLabel}`,
       decreaseBtnAparance: `${t.showDecreaseButtonLabel.replace(/^.*?\s/, '')} — ${t.buttonAppearanceLabel}`,
@@ -357,6 +361,7 @@ export const stubConfig: GrocyStockCardConfig = {
   actions: {
     clickAction: 'none',
     longPressAction: 'none',
+    buttonsOnSecondLine: false,
   },
   entities: defaultEntities,
   filterBy: '',

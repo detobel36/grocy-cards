@@ -186,6 +186,8 @@ export class GrocyStockCard extends LitElement {
         ...actions,
         clickAction: actions.clickAction ?? stubConfig.actions?.clickAction ?? 'none',
         longPressAction: actions.longPressAction ?? stubConfig.actions?.longPressAction ?? 'none',
+        buttonsOnSecondLine:
+          actions.buttonsOnSecondLine ?? config.buttonsOnSecondLine ?? false,
       },
       style: normalizeStockCardStyle(config.style),
     };
@@ -812,6 +814,7 @@ export class GrocyStockCard extends LitElement {
               this.config?.actions?.longPressAction ?? 'none',
             )
         : undefined,
+      this.config?.actions?.buttonsOnSecondLine ?? false,
     );
   }
 

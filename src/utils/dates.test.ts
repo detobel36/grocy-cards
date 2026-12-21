@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatDateISO, getFutureDates, isToday } from './dates';
+import { formatDateISO, getFutureDates, isNoExpirationDate, isToday } from './dates';
 
 describe('formatDateISO', () => {
   it('formats a date as YYYY-MM-DD', () => {
@@ -29,6 +29,19 @@ describe('getFutureDates', () => {
 
   it('returns an empty list for zero days', () => {
     expect(getFutureDates(0)).toEqual([]);
+  });
+});
+
+describe('isNoExpirationDate', () => {
+  it('recognizes Grocy’s no-expiration sentinel', () => {
+    expect(isNoExpirationDate('2999-12-31')).toBe(true);
+    expect(isNoExpirationDate('2999-12-31T00:00:00')).toBe(true);
+  });
+
+  it('does not hide regular dates or missing values', () => {
+    expect(isNoExpirationDate('2026-12-31')).toBe(false);
+    expect(isNoExpirationDate('')).toBe(false);
+    expect(isNoExpirationDate(undefined)).toBe(false);
   });
 });
 

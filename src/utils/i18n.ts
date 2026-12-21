@@ -120,6 +120,7 @@ export interface TranslationStrings {
   displayPicturesLabel: string;
   showCompletedItemsLabel: string;
   showAddButtonLabel: string;
+  buttonsOnSecondLineLabel: string;
   showDecreaseButtonLabel: string;
   showConsumeOneButtonLabel: string;
   showConsumeAllButtonLabel: string;
@@ -432,6 +433,7 @@ export const TRANSLATIONS: Record<string, TranslationStrings> = {
     displayPicturesLabel: 'Afficher les photos des produits',
     showCompletedItemsLabel: 'Afficher les éléments cochés',
     showAddButtonLabel: 'Afficher le bouton augmenter (+)',
+    buttonsOnSecondLineLabel: 'Afficher les boutons sur une deuxième ligne',
     showDecreaseButtonLabel: 'Afficher le bouton diminuer (−)',
     showConsumeOneButtonLabel: 'Afficher le bouton consommer 1',
     showConsumeAllButtonLabel: 'Afficher le bouton tout consommer',
@@ -742,6 +744,7 @@ export const TRANSLATIONS: Record<string, TranslationStrings> = {
     displayPicturesLabel: 'Show product pictures',
     showCompletedItemsLabel: 'Show checked items',
     showAddButtonLabel: 'Show increase button (+)',
+    buttonsOnSecondLineLabel: 'Show buttons on a second line',
     showDecreaseButtonLabel: 'Show decrease button (−)',
     showConsumeOneButtonLabel: 'Show consume one button',
     showConsumeAllButtonLabel: 'Show consume all button',
@@ -1055,6 +1058,7 @@ TRANSLATIONS.es = {
   displayPicturesLabel: 'Mostrar imágenes de productos',
   showCompletedItemsLabel: 'Mostrar elementos marcados',
   showAddButtonLabel: 'Mostrar botón para aumentar (+)',
+  buttonsOnSecondLineLabel: 'Mostrar botones en una segunda línea',
   showDecreaseButtonLabel: 'Mostrar botón para reducir (−)',
   showConsumeOneButtonLabel: 'Mostrar botón para consumir uno',
   showConsumeAllButtonLabel: 'Mostrar botón para consumir todo',
@@ -1367,6 +1371,7 @@ TRANSLATIONS.de = {
   displayPicturesLabel: 'Produktbilder anzeigen',
   showCompletedItemsLabel: 'Erledigte Einträge anzeigen',
   showAddButtonLabel: 'Schaltfläche zum Erhöhen anzeigen (+)',
+  buttonsOnSecondLineLabel: 'Schaltflächen in einer zweiten Zeile anzeigen',
   showDecreaseButtonLabel: 'Schaltfläche zum Verringern anzeigen (−)',
   showConsumeOneButtonLabel: 'Schaltfläche „Eins verbrauchen“ anzeigen',
   showConsumeAllButtonLabel: 'Schaltfläche „Alles verbrauchen“ anzeigen',
@@ -1679,6 +1684,7 @@ TRANSLATIONS.it = {
   displayPicturesLabel: 'Mostra immagini dei prodotti',
   showCompletedItemsLabel: 'Mostra elementi completati',
   showAddButtonLabel: 'Mostra pulsante per aumentare (+)',
+  buttonsOnSecondLineLabel: 'Mostra i pulsanti su una seconda riga',
   showDecreaseButtonLabel: 'Mostra pulsante per diminuire (−)',
   showConsumeOneButtonLabel: 'Mostra pulsante Consuma uno',
   showConsumeAllButtonLabel: 'Mostra pulsante Consuma tutto',
@@ -1991,6 +1997,7 @@ TRANSLATIONS.nl = {
   displayPicturesLabel: 'Productafbeeldingen tonen',
   showCompletedItemsLabel: 'Afgevinkte items tonen',
   showAddButtonLabel: 'Knop voor verhogen tonen (+)',
+  buttonsOnSecondLineLabel: 'Knoppen op een tweede regel tonen',
   showDecreaseButtonLabel: 'Knop voor verlagen tonen (−)',
   showConsumeOneButtonLabel: 'Knop voor één verbruiken tonen',
   showConsumeAllButtonLabel: 'Knop voor alles verbruiken tonen',
