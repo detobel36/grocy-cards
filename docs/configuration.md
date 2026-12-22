@@ -30,6 +30,7 @@ organization:
   groupBy: noGroup
   displayGroupNames: true
 actions:
+  buttonsOnSecondLine: false
   displayAddBtn: true
   displayDecreaseBtn: true
   displayConsumeOneBtn: true
@@ -61,6 +62,7 @@ style:
 | :--- | :--- | :--- |
 | `clickAction` | `none` | Action when tapping a product: `none`, `add`, `remove`, `consumeOne`, `consumeAll` or `addToCart`. |
 | `longPressAction` | `none` | Action when long-pressing a product; same values as `clickAction`. |
+| `buttonsOnSecondLine` | `false` | Show each product’s action buttons on a second line below its details. |
 | `displayAddBtn` | `true` | Show the increase (`+`) button. |
 | `displayDecreaseBtn` | `true` | Show the decrease (`−`) button. |
 | `displayConsumeOneBtn` | `true` | Show the consume-one button. |

@@ -20,9 +20,10 @@ export function render(
   htmlAfter?: TemplateResult,
   htmlDetails?: TemplateResult,
   longPressAction?: (product: GrocyStock | GrocyProduct) => void,
+  htmlAfterBelow = false,
 ) {
   return html`<div
-    class="row"
+    class="row product-item ${htmlAfterBelow ? 'with-actions-below' : ''}"
     style="padding: 5px 0;justify-content: space-between;border-bottom: 1px solid var(--divider-color);
     cursor: ${clickAction || longPressAction ? 'pointer' : 'default'};"
     @pointerdown=${(event: PointerEvent) => {
@@ -106,7 +107,7 @@ export function render(
       }
       clickAction?.(product);
     }}>
-    <div class="row">
+    <div class="row product-info">
       ${htmlBefore}
       <div style="display: flex;flex-direction: column;margin-left: 5px;">
         <div style="display: inline-flex;align-items: center;gap: 5px;">

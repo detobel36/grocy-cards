@@ -16,6 +16,10 @@ export function formatDateISO(date: Date): string {
   return `${year}-${month}-${day}`;
 }
 
+export function isNoExpirationDate(date: string | null | undefined): boolean {
+  return date?.slice(0, 10) === '2999-12-31';
+}
+
 export function isToday(date: Date): boolean {
   const today = new Date();
   return (

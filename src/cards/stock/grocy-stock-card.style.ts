@@ -10,6 +10,21 @@ export const GrocyStockCardStyles = css`
     align-items: center;
   }
 
+  .product-item.with-actions-below {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .product-item.with-actions-below > .product-info {
+    width: 100%;
+  }
+
+  .product-item.with-actions-below > .quantity-editor {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+
 div.product-actions.header {
   position: absolute;
   top: 0;
